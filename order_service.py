@@ -33,6 +33,13 @@ class OrderService:
 
 order_service = OrderService(os.environ.get("GAME_SERVICE_URL", "http://localhost:5001"))
 
+@app.route("/", methods=["GET"])
+def home():
+    return jsonify({
+        "service": "order service",
+        "status": "running",
+        "endpoints": ["/orders", "/orders/<username>/<game_id>"],
+    })
 
 @app.route("/orders", methods=["GET"])
 def get_orders():
