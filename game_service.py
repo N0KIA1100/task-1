@@ -26,6 +26,13 @@ class GameService:
 
 game_service = GameService()
 
+@app.route("/", methods=["GET"])
+def home():
+    return jsonify({
+        "service": "game service",
+        "status": "running",
+        "endpoints": ["/games", "/games/<id>", "/games/<id>/sell"],
+    })
 
 @app.route("/games", methods=["GET"])
 def get_games():
